@@ -492,6 +492,22 @@ def notfound():
     return page("", "Siden finnes ikke — Frame Forward", "Siden finnes ikke.", body, None, root="/")
 
 
+HIDDEN_SLUG = "asane-arena-k7q2/"
+
+
+def hidden_example():
+    """Unlisted page: not in menu, footer or sitemap, and tagged noindex."""
+    body = """
+<section class="page-head">
+  <div class="wrap">
+    <h1>Åsane Arena</h1>
+    <video src="../video/example.mp4" poster="../img/poster-example.webp" controls preload="metadata" playsinline aria-label="Video fra Åsane Arena" style="width:100%;height:auto;margin-top:28px;border-radius:12px"></video>
+  </div>
+</section>"""
+    html = page(HIDDEN_SLUG, "Åsane Arena — Frame Forward", "Video fra Åsane Arena.", body, None)
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
+
+
 def main():
     (SITE / "index.html").write_text(home(), encoding="utf-8")
     (SITE / "ourwork" / "index.html").write_text(work(), encoding="utf-8")
@@ -499,6 +515,8 @@ def main():
     (SITE / "contact" / "index.html").write_text(contact(), encoding="utf-8")
     (SITE / "produktfoto" / "index.html").write_text(product(), encoding="utf-8")
     (SITE / "404.html").write_text(notfound(), encoding="utf-8")
+    (SITE / HIDDEN_SLUG).mkdir(exist_ok=True)
+    (SITE / HIDDEN_SLUG / "index.html").write_text(hidden_example(), encoding="utf-8")
     # The CNAME file (frameforward.no) is added when the domain is moved from Squarespace.
     (SITE / ".nojekyll").write_text("")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
